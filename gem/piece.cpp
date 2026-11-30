@@ -41,158 +41,158 @@ using std::thread;
 
 void piece1()
 {
-	Gesture rhythm = make_gesture(1000, -500, 500);
-	Gesture pitch = make_gesture(c4, b4, a4);
-	const int pb_total_time = 10000;
-	ParamBlock pb = make_param_block(pb_total_time, rhythm, pitch);
-	Voice v = make_voice(pb);
-	Piece p = make_piece(v);
+    Gesture rhythm = make_gesture(1000, -500, 500);
+    Gesture pitch = make_gesture(c4, b4, a4);
+    const int pb_total_time = 10000;
+    ParamBlock pb = make_param_block(pb_total_time, rhythm, pitch);
+    Voice v = make_voice(pb);
+    Piece p = make_piece(v);
 
-	cout << "** Piece 1 **\n";
+    cout << "** Piece 1 **\n";
 
-	Scheduler s{};
-	s.Play(p);
+    Scheduler s{};
+    s.Play(p);
 }
 
 void piece2()
 {
-	const int pb_total_time = 10000;
+    const int pb_total_time = 10000;
 
-	Gesture rhythm = make_gesture(nQ, -n8, n8);
-	Gesture pitch = make_gesture(c4, b4, a4);
-	ParamBlock pb = make_param_block(pb_total_time, rhythm, pitch);
-	Voice v1 = make_voice(pb);
+    Gesture rhythm = make_gesture(nQ, -n8, n8);
+    Gesture pitch = make_gesture(c4, b4, a4);
+    ParamBlock pb = make_param_block(pb_total_time, rhythm, pitch);
+    Voice v1 = make_voice(pb);
 
-	Gesture rhythm2 = make_gesture(-n8, nQ, n8);
-	Gesture pitch2 = make_gesture(d3, cs4, b3);
-	ParamBlock pb2 = make_param_block(pb_total_time, rhythm2, pitch2);
-	Voice v2 = make_voice(pb2);
+    Gesture rhythm2 = make_gesture(-n8, nQ, n8);
+    Gesture pitch2 = make_gesture(d3, cs4, b3);
+    ParamBlock pb2 = make_param_block(pb_total_time, rhythm2, pitch2);
+    Voice v2 = make_voice(pb2);
 
-	Piece p = make_piece(v1, v2);
+    Piece p = make_piece(v1, v2);
 
-	cout << "** Piece 2 **\n";
+    cout << "** Piece 2 **\n";
 
-	Scheduler s{};
-	s.Play(p);
+    Scheduler s{};
+    s.Play(p);
 }
 
 void piece3()
 {
-	const int pb_total_time = 10000;
+    const int pb_total_time = 10000;
 
-	Gesture rhy_slow	= make_gesture(nWd, nQd, nHd);
-	Gesture rhy_fast	= make_gesture(-nH, n32, n32, n32, -n8, n16, n32, -n8d);
-	Gesture pitch_low	= make_gesture(g2, a2, gs2, b2, as2);
-	Gesture pitch_high	= make_gesture(c4, cs4, d4, ds4, fs4, f4, e4);
-	Gesture vel_soft	= make_gesture(40); // for piano
-	Gesture vel_loud	= make_gesture(20); // for choir
-	Gesture ins_piano	= make_gesture(acoustic_grand_piano);
-	Gesture ins_choir	= make_gesture(choir_aahs);
+    Gesture rhy_slow = make_gesture(nWd, nQd, nHd);
+    Gesture rhy_fast = make_gesture(-nH, n32, n32, n32, -n8, n16, n32, -n8d);
+    Gesture pitch_low = make_gesture(g2, a2, gs2, b2, as2);
+    Gesture pitch_high = make_gesture(c4, cs4, d4, ds4, fs4, f4, e4);
+    Gesture vel_soft = make_gesture(40); // for piano
+    Gesture vel_loud = make_gesture(20); // for choir
+    Gesture ins_piano = make_gesture(acoustic_grand_piano);
+    Gesture ins_choir = make_gesture(choir_aahs);
 
-	ParamBlock pb = make_param_block(pb_total_time, rhy_fast, pitch_high, vel_soft, ins_piano);
-	Voice v1 = make_voice(pb);
+    ParamBlock pb = make_param_block(pb_total_time, rhy_fast, pitch_high, vel_soft, ins_piano);
+    Voice v1 = make_voice(pb);
 
-	ParamBlock pb2 = make_param_block(pb_total_time, rhy_slow, pitch_low, vel_loud, ins_choir);
-	Voice v2 = make_voice(pb2);
+    ParamBlock pb2 = make_param_block(pb_total_time, rhy_slow, pitch_low, vel_loud, ins_choir);
+    Voice v2 = make_voice(pb2);
 
-	Piece p = make_piece(v1, v2);
+    Piece p = make_piece(v1, v2);
 
-	cout << "** Piece 3 **\n";
+    cout << "** Piece 3 **\n";
 
-	Scheduler s{};
-	s.Play(p);
+    Scheduler s{};
+    s.Play(p);
 }
 
 void piece4()
 {
-	const int pb_total_time = 15000;
+    const int pb_total_time = 15000;
 
-	Gesture rhy1 = make_gesture(nQd, -n8, n32, n32, -nQ, n16, -n8d, n16d, n16d, -nQ);
-	Gesture perc_instr1 = make_gesture(acoustic_bass_drum, high_tom, open_triangle, acoustic_snare, crash_cymbal_1);
-	Gesture vel1 = make_gesture(85, 75, 60);
+    Gesture rhy1 = make_gesture(nQd, -n8, n32, n32, -nQ, n16, -n8d, n16d, n16d, -nQ);
+    Gesture perc_instr1 = make_gesture(acoustic_bass_drum, high_tom, open_triangle, acoustic_snare, crash_cymbal_1);
+    Gesture vel1 = make_gesture(85, 75, 60);
 
-	ParamBlock pb1 = make_param_block(pb_total_time, rhy1, perc_instr1, vel1);
-	Voice v1 = make_voice(pb1);
+    ParamBlock pb1 = make_param_block(pb_total_time, rhy1, perc_instr1, vel1);
+    Voice v1 = make_voice(pb1);
 
-	const int roll = n32 / 2;
-	Gesture rhy2 = make_gesture(-nW, roll, roll, roll, roll, roll, -nWd, roll, roll, roll);
-	Gesture perc_instr2 = make_gesture(acoustic_snare);
-	Gesture vel2 = make_gesture(65, 55, 55, 55);
+    const int roll = n32 / 2;
+    Gesture rhy2 = make_gesture(-nW, roll, roll, roll, roll, roll, -nWd, roll, roll, roll);
+    Gesture perc_instr2 = make_gesture(acoustic_snare);
+    Gesture vel2 = make_gesture(65, 55, 55, 55);
 
-	ParamBlock pb2 = make_param_block(pb_total_time, rhy2, perc_instr2, vel2);
-	Voice v2 = make_voice(pb2);
+    ParamBlock pb2 = make_param_block(pb_total_time, rhy2, perc_instr2, vel2);
+    Voice v2 = make_voice(pb2);
 
-	// Force voices to percussion channel
-	v1.SetChannelNumber(kPercussionChannel);
-	v2.SetChannelNumber(kPercussionChannel);
+    // Force voices to percussion channel
+    v1.SetChannelNumber(kPercussionChannel);
+    v2.SetChannelNumber(kPercussionChannel);
 
-	Piece p = make_piece(v1, v2);
+    Piece p = make_piece(v1, v2);
 
-	cout << "** Piece 4 **\n";
+    cout << "** Piece 4 **\n";
 
-	Scheduler s{};
-	s.Play(p);
+    Scheduler s{};
+    s.Play(p);
 }
 
 void piece5()
 {
-	const int pb_total_time = 20000;
-	const auto dict = build_dictionary();
+    const int pb_total_time = 20000;
+    const auto dict = build_dictionary();
 
-	Gesture vel = make_gesture(60);
-	Gesture ins = make_gesture(church_organ);
+    Gesture vel = make_gesture(60);
+    Gesture ins = make_gesture(church_organ);
 
-	// Each call to dict pulls a random gesture.
-	Gesture pitch1 = get_gesture(dict, "all-pitches");
-	Gesture pitch2 = get_gesture(dict, "all-pitches");
-	Gesture pitch3 = get_gesture(dict, "all-pitches");
-	//Gesture pitch4 = get_gesture(dict, "all-pitches");
+    // Each call to dict pulls a random gesture.
+    Gesture pitch1 = get_gesture(dict, "all-pitches");
+    Gesture pitch2 = get_gesture(dict, "all-pitches");
+    Gesture pitch3 = get_gesture(dict, "all-pitches");
+    //Gesture pitch4 = get_gesture(dict, "all-pitches");
 
-	Gesture rhy1 = get_gesture(dict, "slow-drama");
-	Gesture rhy2 = get_gesture(dict, "slow-drama");
-	Gesture rhy3 = get_gesture(dict, "slow-drama");
-	//Gesture rhy4 = get_gesture(dict, "slow-drama");
+    Gesture rhy1 = get_gesture(dict, "slow-drama");
+    Gesture rhy2 = get_gesture(dict, "slow-drama");
+    Gesture rhy3 = get_gesture(dict, "slow-drama");
+    //Gesture rhy4 = get_gesture(dict, "slow-drama");
 
-	ParamBlock pb1 = make_param_block(pb_total_time, rhy1, pitch1, vel, ins);
-	ParamBlock pb2 = make_param_block(pb_total_time, rhy2, pitch2, vel, ins);
-	ParamBlock pb3 = make_param_block(pb_total_time, rhy3, pitch3, vel, ins);
-	//ParamBlock pb4 = make_param_block(pb_total_time, rhy4, pitch4, vel, ins);
+    ParamBlock pb1 = make_param_block(pb_total_time, rhy1, pitch1, vel, ins);
+    ParamBlock pb2 = make_param_block(pb_total_time, rhy2, pitch2, vel, ins);
+    ParamBlock pb3 = make_param_block(pb_total_time, rhy3, pitch3, vel, ins);
+    //ParamBlock pb4 = make_param_block(pb_total_time, rhy4, pitch4, vel, ins);
 
-	Voice v1 = make_voice(pb1);
-	Voice v2 = make_voice(pb2);
-	Voice v3 = make_voice(pb3);
-	//Voice v4 = make_voice(pb4);
+    Voice v1 = make_voice(pb1);
+    Voice v2 = make_voice(pb2);
+    Voice v3 = make_voice(pb3);
+    //Voice v4 = make_voice(pb4);
 
-	//Piece p = make_piece(v1, v2, v3, v4);
-	Piece p = make_piece(v1, v2, v3);
+    //Piece p = make_piece(v1, v2, v3, v4);
+    Piece p = make_piece(v1, v2, v3);
 
-	cout << "** Piece 5 **\n";
+    cout << "** Piece 5 **\n";
 
-	Scheduler s{};
-	s.Play(p);
+    Scheduler s{};
+    s.Play(p);
 }
 
 void piece6()
 {
-	Gesture rhythm = make_gesture(1000, -500, 500);
-	Gesture pitch = make_gesture(c4, b4, a4);
-	Gesture velocity = make_gesture(100);
-	Gesture instrument = make_gesture(flute);
-	Gesture clusters = make_gesture(1, 2, 4);
-	const int pb_total_time = 10000;
-	ParamBlock pb = make_param_block(pb_total_time, rhythm, pitch, velocity, instrument, clusters);
-	Voice v = make_voice(pb);
-	Piece p = make_piece(v);
+    Gesture rhythm = make_gesture(1000, -500, 500);
+    Gesture pitch = make_gesture(c4, b4, a4);
+    Gesture velocity = make_gesture(100);
+    Gesture instrument = make_gesture(flute);
+    Gesture clusters = make_gesture(1, 2, 4);
+    const int pb_total_time = 10000;
+    ParamBlock pb = make_param_block(pb_total_time, rhythm, pitch, velocity, instrument, clusters);
+    Voice v = make_voice(pb);
+    Piece p = make_piece(v);
 
-	cout << "** Piece 6 **\n";
+    cout << "** Piece 6 **\n";
 
-	Scheduler s{};
-	s.Play(p);
+    Scheduler s{};
+    s.Play(p);
 }
 
 void interactive_piece()
 {
-	cout << "\n** Interactive Piece **\n";
+    cout << "\n** Interactive Piece **\n";
 
-	run_parser();
+    run_parser();
 }

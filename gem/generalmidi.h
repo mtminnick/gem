@@ -42,99 +42,96 @@ inline unsigned char constexpr kControllerLegatoFootswitch = 0x44;
 inline unsigned char constexpr kPercussionChannel = 10;
 inline unsigned char constexpr kMaxChannelNumber = 16;
 
-enum PatchMap : int
-{
-	acoustic_grand_piano	= 1,
-	//...
-	church_organ		    = 20,
-	//...
-	choir_aahs				= 53,
-	//...
-	flute					= 74,
-	//...
+enum PatchMap : int {
+    acoustic_grand_piano = 1,
+    //...
+    church_organ = 20,
+    //...
+    choir_aahs = 53,
+    //...
+    flute = 74,
+    //...
 };
 
-enum PercussionMap : int
-{
-	acoustic_bass_drum = 35,
-	//...
-	acoustic_snare = 38,
-	//...
-	low_mid_tom = 47,
-	//...
-	crash_cymbal_1 = 49,
-	high_tom = 50,
-	//...
-	open_triangle = 81
+enum PercussionMap : int {
+    acoustic_bass_drum = 35,
+    //...
+    acoustic_snare = 38,
+    //...
+    low_mid_tom = 47,
+    //...
+    crash_cymbal_1 = 49,
+    high_tom = 50,
+    //...
+    open_triangle = 81
 };
 
-enum NoteNumber: int
-{
-	cm1		= 0,
-	csm1	= 1,
-	dm1		= 2,
-	dsm1	= 3,
-	em1		= 4,
-	fm1		= 5,
-	fsm1	= 6,
-	gm1		= 7,
-	gsm1	= 8,
-	am1		= 9,
-	asm1	= 10,
-	bm1		= 11,
-	//...
-	c2		= 36,
-	cs2		= 37,
-	d2		= 38,
-	ds2		= 39,
-	e2		= 40,
-	f2		= 41,
-	fs2		= 42,
-	g2		= 43,
-	gs2		= 44,
-	a2		= 45,
-	as2		= 46,
-	b2		= 47,
-	//
-	c3		= 48,
-	cs3		= 49,
-	d3		= 50,
-	ds3		= 51,
-	e3		= 52,
-	f3		= 53,
-	fs3		= 54,
-	g3		= 55,
-	gs3		= 56,
-	a3		= 57,
-	as3		= 58,
-	b3		= 59,
-	//
-	c4		= 60,
-	cs4		= 61,
-	d4		= 62,
-	ds4		= 63,
-	e4		= 64,
-	f4		= 65,
-	fs4		= 66,
-	g4		= 67,
-	gs4		= 68,
-	a4		= 69,
-	as4		= 70,
-	b4		= 71,
-	//
-	c5		= 72,
-	cs5		= 73,
-	d5		= 74,
-	ds5		= 75,
-	e5		= 76,
-	f5		= 77,
-	fs5		= 78,
-	g5		= 79,
-	gs5		= 80,
-	a5		= 81,
-	as5		= 82,
-	b5		= 83,
-	//...
+enum NoteNumber : int {
+    cm1 = 0,
+    csm1 = 1,
+    dm1 = 2,
+    dsm1 = 3,
+    em1 = 4,
+    fm1 = 5,
+    fsm1 = 6,
+    gm1 = 7,
+    gsm1 = 8,
+    am1 = 9,
+    asm1 = 10,
+    bm1 = 11,
+    //...
+    c2 = 36,
+    cs2 = 37,
+    d2 = 38,
+    ds2 = 39,
+    e2 = 40,
+    f2 = 41,
+    fs2 = 42,
+    g2 = 43,
+    gs2 = 44,
+    a2 = 45,
+    as2 = 46,
+    b2 = 47,
+    //
+    c3 = 48,
+    cs3 = 49,
+    d3 = 50,
+    ds3 = 51,
+    e3 = 52,
+    f3 = 53,
+    fs3 = 54,
+    g3 = 55,
+    gs3 = 56,
+    a3 = 57,
+    as3 = 58,
+    b3 = 59,
+    //
+    c4 = 60,
+    cs4 = 61,
+    d4 = 62,
+    ds4 = 63,
+    e4 = 64,
+    f4 = 65,
+    fs4 = 66,
+    g4 = 67,
+    gs4 = 68,
+    a4 = 69,
+    as4 = 70,
+    b4 = 71,
+    //
+    c5 = 72,
+    cs5 = 73,
+    d5 = 74,
+    ds5 = 75,
+    e5 = 76,
+    f5 = 77,
+    fs5 = 78,
+    g5 = 79,
+    gs5 = 80,
+    a5 = 81,
+    as5 = 82,
+    b5 = 83,
+    //...
 };
 
 // Not General Midi, but a convenient place to specify.

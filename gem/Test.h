@@ -30,8 +30,7 @@
 
 #include <iostream>
 
-class Test
-{
+class Test {
 public:
     Test() = delete;
 

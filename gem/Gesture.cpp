@@ -45,57 +45,54 @@ using std::abs;
 
 int Gesture::AbsSum() const
 {
-	int total{ 0 };
-	for (auto val : m_values)
-	{
-		total += abs(val);
-	}
-	return total;
+    int total{ 0 };
+    for (auto val : m_values) {
+        total += abs(val);
+    }
+    return total;
 }
 
 void Gesture::Print() const
 {
-	bool first = true;
+    bool first = true;
 
-	for (const auto& val : m_values) {
-		if (!first) {
-			std::cout << ",";
-		}
-		std::cout << val;
-		first = false;
-	}
-	std::cout << std::endl;
+    for (const auto& val : m_values) {
+        if (!first) {
+            std::cout << ",";
+        }
+        std::cout << val;
+        first = false;
+    }
+    std::cout << std::endl;
 }
 
 std::string Gesture::Serialize() const
 {
-	bool first = true;
-	std::string s;
+    bool first = true;
+    std::string s;
 
-	for (const auto& val : m_values) {
-		if (!first) {
-			s += ",";
-		}
-		s += std::to_string(val);
-		first = false;
-	}
+    for (const auto& val : m_values) {
+        if (!first) {
+            s += ",";
+        }
+        s += std::to_string(val);
+        first = false;
+    }
 
-	return s;
+    return s;
 }
 
 int Gesture::Next(int& idx) const
 {
-	// todo: use iterator
-	if (m_values.size() == 0)
-	{
-		return 0;
-	}
-	if (idx >= m_values.size())
-	{
-		idx = 0;
-	}
+    // todo: use iterator
+    if (m_values.size() == 0) {
+        return 0;
+    }
+    if (idx >= m_values.size()) {
+        idx = 0;
+    }
 
-	return m_values[idx++];
+    return m_values[idx++];
 }
 
 //
@@ -104,65 +101,50 @@ int Gesture::Next(int& idx) const
 
 Gesture ParamBlock::GetRhythmGesture() const
 {
-	if (m_gestures.size() > kRhythmIndex)
-	{
-		return m_gestures[kRhythmIndex];
-	}
-	else
-	{
-		cerr << "Error: missing rhythm gesture\n";
-		throw std::runtime_error("");
-	}
+    if (m_gestures.size() > kRhythmIndex) {
+        return m_gestures[kRhythmIndex];
+    } else {
+        cerr << "Error: missing rhythm gesture\n";
+        throw std::runtime_error("");
+    }
 }
 
 Gesture ParamBlock::GetPitchGesture() const
-{ 
-	if (m_gestures.size() > kPitchIndex)
-	{
-		return m_gestures[kPitchIndex];
-	}
-	else
-	{
-		cerr << "Error: missing pitch gesture\n";
-		throw std::runtime_error("");
-	}
+{
+    if (m_gestures.size() > kPitchIndex) {
+        return m_gestures[kPitchIndex];
+    } else {
+        cerr << "Error: missing pitch gesture\n";
+        throw std::runtime_error("");
+    }
 }
 
 Gesture ParamBlock::GetVelocityGesture() const
 {
-	if (m_gestures.size() > kVelocityIndex)
-	{
-		return m_gestures[kVelocityIndex];
-	}
-	else
-	{
-		cerr << "Warning: missing velocity gesture\n";
-		return make_gesture(120);
-	}
+    if (m_gestures.size() > kVelocityIndex) {
+        return m_gestures[kVelocityIndex];
+    } else {
+        cerr << "Warning: missing velocity gesture\n";
+        return make_gesture(120);
+    }
 }
 
 Gesture ParamBlock::GetInstrumentGesture() const
 {
-	if (m_gestures.size() > kInstrumentIndex)
-	{
-		return m_gestures[kInstrumentIndex];
-	}
-	else
-	{
-		cerr << "Warning: missing instrument gesture\n";
-		return make_gesture(1);
-	}
+    if (m_gestures.size() > kInstrumentIndex) {
+        return m_gestures[kInstrumentIndex];
+    } else {
+        cerr << "Warning: missing instrument gesture\n";
+        return make_gesture(1);
+    }
 }
 
 Gesture ParamBlock::GetChordGesture() const
 {
-	if (m_gestures.size() > kChordIndex)
-	{
-		return m_gestures[kChordIndex];
-	}
-	else
-	{
-		cerr << "Warning: missing chord gesture\n";
-		return make_gesture(1);
-	}
+    if (m_gestures.size() > kChordIndex) {
+        return m_gestures[kChordIndex];
+    } else {
+        cerr << "Warning: missing chord gesture\n";
+        return make_gesture(1);
+    }
 }

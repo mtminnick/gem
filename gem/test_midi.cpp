@@ -84,8 +84,7 @@ void test_channels()
     // Channel numbers are 1 - 16
     // Channel 10 is percussion
 
-    for (int i = 1; i < 17; i++)
-    {
+    for (int i = 1; i < 17; i++) {
         cout << "Channel = " << i << "\n";
 
         // Send note-on
@@ -119,12 +118,10 @@ void test_program_change()
     // Program numbers are 1 - 128
 
     int program{ 0 };
-    while (true)
-    {
+    while (true) {
         cout << "Enter program 1 through 128, 0 to quit: ";
         cin >> program;
-        if (program < 1 || program > 128)
-        {
+        if (program < 1 || program > 128) {
             break;
         }
         cout << " Program = " << program << "\n";
@@ -241,15 +238,15 @@ void test_performance()
 
     int const pb_total_time = 10000;
 
-	Gesture rhythm = make_gesture(1000, -500, 500);
-	Gesture pitch = make_gesture(c4, b4, a4);
-	ParamBlock pb = make_param_block(pb_total_time, rhythm, pitch);
-	Voice v1 = make_voice(pb);
-	Voice v2 = make_voice(pb);
+    Gesture rhythm = make_gesture(1000, -500, 500);
+    Gesture pitch = make_gesture(c4, b4, a4);
+    ParamBlock pb = make_param_block(pb_total_time, rhythm, pitch);
+    Voice v1 = make_voice(pb);
+    Voice v2 = make_voice(pb);
 
-	Piece p = make_piece(v1, v2);
+    Piece p = make_piece(v1, v2);
 
-	Scheduler s;
+    Scheduler s;
     s.Play(p);
 
     Test::Exit();
@@ -282,8 +279,7 @@ void test_velocity()
     int velocity = step;
     mout.ProgramChange(chan, prog);
 
-    while (velocity < 127)
-    {
+    while (velocity < 127) {
         mout.NoteOn(chan, key, velocity);
         cout << velocity << " ";
         sleep_for(milliseconds(1000));
@@ -309,7 +305,7 @@ void test_pan()
     const int velocity = kDefaultVelocity;
 
     mout.ProgramChange(chan, prog);
-    
+
     // Test pan change before note-on
     int pan{ 0 };    // full left
     mout.PanControlChange(chan, pan);
@@ -390,8 +386,7 @@ void test_percussion()
 
     cout << "keys";
 
-    for (int key = acoustic_bass_drum; key <= open_triangle; key++)
-    {
+    for (int key = acoustic_bass_drum; key <= open_triangle; key++) {
         cout << " " << key;
         mout.NoteOn(chan, key, velocity);
         sleep_for(milliseconds(1000));
@@ -458,8 +453,7 @@ void test_articulation()
     mout.ProgramChange(chan, prog);
 
     // Play with normal articulation
-    for (int i = 0; i < num_keys; i++)
-    {
+    for (int i = 0; i < num_keys; i++) {
         cout << "Note on: " << keys[i] << "\n";
         mout.NoteOn(chan, keys[i], velocity);
         sleep_for(milliseconds(duration));
@@ -474,35 +468,30 @@ void test_articulation()
     assert(delay < duration);
 
     // Play with legato articulation.
-    for (int i = 0; i < num_keys; i++)
-    {
+    for (int i = 0; i < num_keys; i++) {
         // Start the current note.
         cout << "Note on: " << keys[i] << "\n";
         mout.NoteOn(chan, keys[i], velocity);
 
         // Sleep until the previous note should end
         // (this is the overlap), unless this is the first note.
-        if (i > 0)
-        {
+        if (i > 0) {
             sleep_for(milliseconds(delay));
 
             // End the previous note.
-            cout << "Note off: " << keys[i-1] << "\n";
-            mout.NoteOff(chan, keys[i-1]);
+            cout << "Note off: " << keys[i - 1] << "\n";
+            mout.NoteOff(chan, keys[i - 1]);
 
             // Sleep for the rest of the current note's duration.
             sleep_for(milliseconds(duration - delay));
-        }
-        else
-        {
+        } else {
             // This is the first note, so sleep for the entire duration.
             sleep_for(milliseconds(duration));
         }
     }
 
     // End the last note.
-    if constexpr(num_keys > 0)
-    {
+    if constexpr (num_keys > 0) {
         cout << "Note off: " << keys[num_keys - 1] << "\n";
         mout.NoteOff(chan, keys[num_keys - 1]);
     }

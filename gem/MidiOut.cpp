@@ -52,8 +52,7 @@ MidiOut::MidiOut()
 {
     UINT num_devs{ midiOutGetNumDevs() };
 
-    if (num_devs < 1)
-    {
+    if (num_devs < 1) {
         cerr << "No MIDI output devices found\n";
         throw std::runtime_error("");
     }
@@ -65,8 +64,7 @@ MidiOut::MidiOut()
     UINT dev_num{ 0 };
     HMIDIOUT dev_handle{};
     MMRESULT mmr = midiOutOpen(&dev_handle, dev_num, NULL, 0, CALLBACK_NULL);
-    if (mmr != MMSYSERR_NOERROR)
-    {
+    if (mmr != MMSYSERR_NOERROR) {
         wchar_t err_text[MAXERRORLENGTH]{};
         static_cast<void>(midiOutGetErrorText(mmr, err_text, MAXERRORLENGTH));
         wcerr << "Error: midiOutOpen returns \"" << err_text << "\" (" << mmr << ")" << "\n";
@@ -78,14 +76,11 @@ MidiOut::MidiOut()
     midiOutGetVolume(m_device_handle, &wVolume);
     cout << "Device Volume (R/L) = 0x" << hex << wVolume << dec << "\n";
 
-    if (m_is_running_status_supported)
-    {
+    if (m_is_running_status_supported) {
         cout << "Device supports Running Status\n";
-    }
-    else
-    {
+    } else {
         cout << "Device does not support Running Status\n";
-	}
+    }
 }
 
 void MidiOut::SetIsRunningStatusSupported(UINT dev_num)
@@ -93,8 +88,7 @@ void MidiOut::SetIsRunningStatusSupported(UINT dev_num)
     MIDIOUTCAPS moc{};
     const UINT smoc{ static_cast<UINT>(sizeof(moc)) };
     MMRESULT mmr{ midiOutGetDevCaps(dev_num, &moc, smoc) };
-    if (mmr != MMSYSERR_NOERROR)
-    {
+    if (mmr != MMSYSERR_NOERROR) {
         wchar_t err_text[MAXERRORLENGTH]{};
         static_cast<void>(midiOutGetErrorText(mmr, err_text, MAXERRORLENGTH));
         wcerr << "Error: midiOutGetDevCaps returns \"" << err_text << "\" (" << mmr << ")" << "\n";
@@ -102,23 +96,19 @@ void MidiOut::SetIsRunningStatusSupported(UINT dev_num)
     }
 
     const wchar_t* target = L"VirtualMIDISynth";
-    if (wcsstr(moc.szPname, target))
-    {
+    if (wcsstr(moc.szPname, target)) {
         m_is_running_status_supported = true;
-	}
+    }
 }
 
 MidiOut::~MidiOut()
 {
     MMRESULT mmr{ midiOutClose(m_device_handle) };
-    if (mmr != MMSYSERR_NOERROR)
-    {
+    if (mmr != MMSYSERR_NOERROR) {
         wchar_t err_text[MAXERRORLENGTH]{};
         static_cast<void>(midiOutGetErrorText(mmr, err_text, MAXERRORLENGTH));
         wcerr << "Error: midiOutClose returns \"" << err_text << "\" (" << mmr << ")" << "\n";
-    }
-    else
-    {
+    } else {
         cout << "MIDI OUT Device closed\n";
     }
 }
@@ -128,8 +118,7 @@ void MidiOut::ShowInfo()
     UINT num_devs{ midiOutGetNumDevs() };
     cout << "Number of MIDI output devices = " << num_devs << "\n";
 
-    if (num_devs < 1)
-    {
+    if (num_devs < 1) {
         cerr << "No MIDI output devices found\n";
         return;
     }
@@ -139,8 +128,7 @@ void MidiOut::ShowInfo()
     MIDIOUTCAPS moc{};
     const UINT smoc{ static_cast<UINT>(sizeof(moc)) };
     MMRESULT mmr{ midiOutGetDevCaps(dev_num, &moc, smoc) };
-    if (mmr != MMSYSERR_NOERROR)
-    {
+    if (mmr != MMSYSERR_NOERROR) {
         wchar_t err_text[MAXERRORLENGTH]{};
         static_cast<void>(midiOutGetErrorText(mmr, err_text, MAXERRORLENGTH));
         wcerr << "Error: midiOutGetDevCaps returns \"" << err_text << "\" (" << mmr << ")" << "\n";
@@ -174,19 +162,15 @@ void MidiOut::SendMIDIEvent(BYTE bStatus, BYTE bData1, BYTE bData2)
 
     // Running Status does not seem to work with Microsoft GS Wavetable Synth.
     // Works with CoolSoft VirtualMidiSynth.
-    if (m_is_running_status_supported)
-    {
-        if (bStatus == m_last_status)
-        {
+    if (m_is_running_status_supported) {
+        if (bStatus == m_last_status) {
             // Running Status.
             u.bData[0] = bData1;    // first MIDI data byte 
             u.bData[1] = bData2;    // second MIDI data byte 
             u.bData[2] = 0;         // not used
             u.bData[3] = 0;         // not used
             //cout << "Running Status (0x" << hex << static_cast<unsigned int>(bStatus) << dec << ")" << "\n";
-        }
-        else
-        {
+        } else {
             u.bData[0] = bStatus;   // MIDI status byte 
             u.bData[1] = bData1;    // first MIDI data byte 
             u.bData[2] = bData2;    // second MIDI data byte 
@@ -194,8 +178,7 @@ void MidiOut::SendMIDIEvent(BYTE bStatus, BYTE bData1, BYTE bData2)
             m_last_status = bStatus;
             //cout << "New Status (0x" << hex << static_cast<unsigned int>(bStatus) << dec << ")" << "\n";
         }
-    }
-    else {
+    } else {
         u.bData[0] = bStatus;   // MIDI status byte 
         u.bData[1] = bData1;    // first MIDI data byte 
         u.bData[2] = bData2;    // second MIDI data byte 
@@ -204,8 +187,7 @@ void MidiOut::SendMIDIEvent(BYTE bStatus, BYTE bData1, BYTE bData2)
 
     // Send the message.
     MMRESULT mmr{ midiOutShortMsg(m_device_handle, u.dwData) };
-    if (mmr != MMSYSERR_NOERROR)
-    {
+    if (mmr != MMSYSERR_NOERROR) {
         wchar_t err_text[MAXERRORLENGTH]{};
         static_cast<void>(midiOutGetErrorText(mmr, err_text, MAXERRORLENGTH));
         wcerr << "Error: midiOutShortMsg returns \"" << err_text << "\" (" << mmr << ")" << "\n";

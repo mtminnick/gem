@@ -33,9 +33,9 @@
 #include <string_view>
 #include <vector>
 
-// -----------------------------------------------------------------------------
-// Common parsing helpers
-// -----------------------------------------------------------------------------
+ // -----------------------------------------------------------------------------
+ // Common parsing helpers
+ // -----------------------------------------------------------------------------
 
 static bool ParseInt(std::string_view text, int& value)
 {
@@ -120,8 +120,7 @@ static bool ParseIntListParameter(
         if (comma == std::string_view::npos) {
             element = text;
             text = {};
-        }
-        else {
+        } else {
             element = text.substr(0, comma);
             text.remove_prefix(comma + 1);
         }
@@ -225,6 +224,17 @@ bool ParseSetVelocity(
         argc, argv, "velocity", voice, block, values);
 }
 
+bool ParseSetInstrument(
+    int argc,
+    const std::vector<std::string>& argv,
+    int& voice,
+    int& block,
+    std::vector<int>& values)
+{
+    return ParseBlockValue(
+        argc, argv, "instrument", voice, block, values);
+}
+
 bool ParseSetChord(
     int argc,
     const std::vector<std::string>& argv,
@@ -236,25 +246,23 @@ bool ParseSetChord(
         argc, argv, "chord", voice, block, values);
 }
 
-bool ParseSetAutosubmit(
+bool ParseSetAutostart(
     int argc,
     const std::vector<std::string>& argv,
     bool& enabled)
 {
     if (argc != 3 ||
         argv[0] != "set" ||
-        argv[1] != "autosubmit") {
-        std::cerr << "Usage: set autosubmit {on|off}\n";
+        argv[1] != "autostart") {
+        std::cerr << "Usage: set autostart {on|off}\n";
         return false;
     }
 
     if (argv[2] == "on") {
         enabled = true;
-    }
-    else if (argv[2] == "off") {
+    } else if (argv[2] == "off") {
         enabled = false;
-    }
-    else {
+    } else {
         std::cerr << "Expected 'on' or 'off'.\n";
         return false;
     }
@@ -282,11 +290,9 @@ bool ParseSetMute(
 
     if (argv[3] == "on") {
         mute = true;
-    }
-    else if (argv[3] == "off") {
+    } else if (argv[3] == "off") {
         mute = false;
-    }
-    else {
+    } else {
         std::cerr << "Expected 'on' or 'off'.\n";
         return false;
     }
@@ -358,6 +364,31 @@ bool ParseSetChannel(
 
     if (!ParseIntParameter(argv[3], "channel", channel)) {
         std::cerr << "Invalid channel parameter.\n";
+        return false;
+    }
+
+    return true;
+}
+
+bool ParseAudition(
+    int argc,
+    const std::vector<std::string>& argv,
+    int& instrument,
+    int& key)
+{
+    if (argc != 3 ||
+        argv[0] != "audition") {
+        std::cerr << "Usage: audition instrument=<n> key=<n>\n";
+        return false;
+    }
+
+    if (!ParseIntParameter(argv[1], "instrument", instrument)) {
+        std::cerr << "Invalid instrument parameter.\n";
+        return false;
+    }
+
+    if (!ParseIntParameter(argv[2], "key", key)) {
+        std::cerr << "Invalid key parameter.\n";
         return false;
     }
 

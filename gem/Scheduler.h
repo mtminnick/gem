@@ -34,8 +34,7 @@
 #include "Gesture.h"
 #include "MidiOut.h"
 
-class Scheduler
-{
+class Scheduler {
 private:
     mutable std::mutex m_stop_mutex;
     bool m_stop{ false };

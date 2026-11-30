@@ -58,6 +58,13 @@ bool ParseSetVelocity(
     int& block,
     std::vector<int>& values);
 
+bool ParseSetInstrument(
+    int argc,
+    const std::vector<std::string>& argv,
+    int& voice,
+    int& block,
+    std::vector<int>& values);
+
 bool ParseSetChord(
     int argc,
     const std::vector<std::string>& argv,
@@ -65,7 +72,7 @@ bool ParseSetChord(
     int& block,
     std::vector<int>& values);
 
-bool ParseSetAutosubmit(
+bool ParseSetAutostart(
     int argc,
     const std::vector<std::string>& argv,
     bool& enabled);
@@ -89,3 +96,9 @@ bool ParseSetChannel(
     const std::vector<std::string>& argv,
     int& voice,
     int& channel);
+
+bool ParseAudition(
+    int argc,
+    const std::vector<std::string>& argv,
+    int& instrument,
+    int& key);

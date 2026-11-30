@@ -54,9 +54,14 @@ public:
         m_commands[name] = func;
     }
 
-    bool GetAutoSubmit() const
+    bool GetAutostart() const
     {
-        return m_auto_submit;
+        return m_auto_start;
+    }
+
+    void SetAutostart(bool enabled)
+    {
+        m_auto_start = enabled;
     }
 
     Result run()
@@ -98,12 +103,6 @@ public:
 
             const std::string& command = tokens[0];
 
-            if (command == "autosubmit") {
-				m_auto_submit = !m_auto_submit;
-				std::cout << "autosubmit is now " << (m_auto_submit ? "on" : "off") << "\n";
-                continue;
-			}
-
             auto it = m_commands.find(command);
             if (it == m_commands.end()) {
                 std::cerr << "Unknown command: " << command << "\n";
@@ -118,11 +117,11 @@ public:
             }
             if (result == Result::Quit || result == Result::Stop || result == Result::Start) {
                 break;
-			} else if (result == Result::MaybeStart) {
-                if (m_auto_submit && m_input_redirected == 0) {
+            } else if (result == Result::MaybeStart) {
+                if (m_auto_start && m_input_redirected == 0) {
                     result = Result::Start;
                     break;
-				}
+                }
             }
         }
 
@@ -131,7 +130,7 @@ public:
 
 private:
     std::unordered_map<std::string, CommandFunc> m_commands;
-    bool m_auto_submit = false;
+    bool m_auto_start = false;
     size_t m_input_redirected = 0;
 
     static bool tokenize(const std::string& line, CommandArgs& tokens)

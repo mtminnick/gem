@@ -47,12 +47,9 @@ static std::filesystem::path getDocumentsDirectory()
         nullptr,
         &path);
 
-    if (FAILED(result))
-    {
+    if (FAILED(result)) {
         return std::filesystem::current_path();
-    }
-    else
-    {
+    } else {
         std::filesystem::path documents(path);
         CoTaskMemFree(path);
         return documents;
