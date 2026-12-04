@@ -32,16 +32,6 @@
 #include "MidiOut.h"
 #include "generalmidi.h"
 
-using std::cout;
-using std::endl;
-using std::cerr;
-using std::wcout;
-using std::wcerr;
-using std::hex;
-using std::dec;
-using std::lock_guard;
-using std::mutex;
-
 // Requires:Winmm.lib
 
 std::unique_ptr<MidiOut> MidiOut::m_instance;
@@ -53,7 +43,7 @@ MidiOut::MidiOut()
     UINT num_devs{ midiOutGetNumDevs() };
 
     if (num_devs < 1) {
-        cerr << "No MIDI output devices found\n";
+        std::cerr << "No MIDI output devices found\n";
         throw std::runtime_error("");
     }
 
@@ -67,19 +57,19 @@ MidiOut::MidiOut()
     if (mmr != MMSYSERR_NOERROR) {
         wchar_t err_text[MAXERRORLENGTH]{};
         static_cast<void>(midiOutGetErrorText(mmr, err_text, MAXERRORLENGTH));
-        wcerr << "Error: midiOutOpen returns \"" << err_text << "\" (" << mmr << ")" << "\n";
+        std::wcerr << "Error: midiOutOpen returns \"" << err_text << "\" (" << mmr << ")" << "\n";
         throw std::runtime_error("");
     }
     m_device_handle = dev_handle;
-    cout << "MIDI OUT Device opened\n";
+    std::cout << "MIDI OUT Device opened\n";
     DWORD wVolume{ 0 };
     midiOutGetVolume(m_device_handle, &wVolume);
-    cout << "Device Volume (R/L) = 0x" << hex << wVolume << dec << "\n";
+    std::cout << "Device Volume (R/L) = 0x" << std::hex << wVolume << std::dec << "\n";
 
     if (m_is_running_status_supported) {
-        cout << "Device supports Running Status\n";
+        std::cout << "Device supports Running Status\n";
     } else {
-        cout << "Device does not support Running Status\n";
+        std::cout << "Device does not support Running Status\n";
     }
 }
 
@@ -91,7 +81,7 @@ void MidiOut::SetIsRunningStatusSupported(UINT dev_num)
     if (mmr != MMSYSERR_NOERROR) {
         wchar_t err_text[MAXERRORLENGTH]{};
         static_cast<void>(midiOutGetErrorText(mmr, err_text, MAXERRORLENGTH));
-        wcerr << "Error: midiOutGetDevCaps returns \"" << err_text << "\" (" << mmr << ")" << "\n";
+        std::wcerr << "Error: midiOutGetDevCaps returns \"" << err_text << "\" (" << mmr << ")" << "\n";
         return;
     }
 
@@ -107,19 +97,19 @@ MidiOut::~MidiOut()
     if (mmr != MMSYSERR_NOERROR) {
         wchar_t err_text[MAXERRORLENGTH]{};
         static_cast<void>(midiOutGetErrorText(mmr, err_text, MAXERRORLENGTH));
-        wcerr << "Error: midiOutClose returns \"" << err_text << "\" (" << mmr << ")" << "\n";
+        std::wcerr << "Error: midiOutClose returns \"" << err_text << "\" (" << mmr << ")" << "\n";
     } else {
-        cout << "MIDI OUT Device closed\n";
+        std::cout << "MIDI OUT Device closed\n";
     }
 }
 
 void MidiOut::ShowInfo()
 {
     UINT num_devs{ midiOutGetNumDevs() };
-    cout << "Number of MIDI output devices = " << num_devs << "\n";
+    std::cout << "Number of MIDI output devices = " << num_devs << "\n";
 
     if (num_devs < 1) {
-        cerr << "No MIDI output devices found\n";
+        std::cerr << "No MIDI output devices found\n";
         return;
     }
 
@@ -131,21 +121,21 @@ void MidiOut::ShowInfo()
     if (mmr != MMSYSERR_NOERROR) {
         wchar_t err_text[MAXERRORLENGTH]{};
         static_cast<void>(midiOutGetErrorText(mmr, err_text, MAXERRORLENGTH));
-        wcerr << "Error: midiOutGetDevCaps returns \"" << err_text << "\" (" << mmr << ")" << "\n";
+        std::wcerr << "Error: midiOutGetDevCaps returns \"" << err_text << "\" (" << mmr << ")" << "\n";
         return;
     }
 
-    cout << "MIDI OUT Device " << dev_num << " MIDIOUTCAPS:" << "\n";
-    cout << "wMid = " << moc.wMid << "\n";
-    cout << "wPid = " << moc.wPid << "\n";
-    cout << "vDriverVersion = " << moc.vDriverVersion << "\n";
-    wcout << "szPname = " << moc.szPname << "\n";
-    cout << "wTechnology = " << moc.wTechnology << "\n";
-    cout << "wVoices = " << moc.wVoices << "\n";
-    cout << "wNotes = " << moc.wNotes << "\n";
-    cout << "wChannelMask = 0x" << hex << moc.wChannelMask << dec << "\n";
-    cout << "dwSupport = " << moc.dwSupport << "\n";
-    cout << endl;
+    std::cout << "MIDI OUT Device " << dev_num << " MIDIOUTCAPS:" << "\n";
+    std::cout << "wMid = " << moc.wMid << "\n";
+    std::cout << "wPid = " << moc.wPid << "\n";
+    std::cout << "vDriverVersion = " << moc.vDriverVersion << "\n";
+    std::wcout << "szPname = " << moc.szPname << "\n";
+    std::cout << "wTechnology = " << moc.wTechnology << "\n";
+    std::cout << "wVoices = " << moc.wVoices << "\n";
+    std::cout << "wNotes = " << moc.wNotes << "\n";
+    std::cout << "wChannelMask = 0x" << std::hex << moc.wChannelMask << std::dec << "\n";
+    std::cout << "dwSupport = " << moc.dwSupport << "\n";
+    std::cout << std::endl;
 }
 
 void MidiOut::SendMIDIEvent(BYTE bStatus, BYTE bData1, BYTE bData2)
@@ -156,7 +146,7 @@ void MidiOut::SendMIDIEvent(BYTE bStatus, BYTE bData1, BYTE bData2)
         BYTE bData[4];
     } u{ 0 };
 
-    const lock_guard<mutex> lock(g_midi_out_mutex);
+    const std::lock_guard<std::mutex> lock(g_midi_out_mutex);
 
     // Construct the MIDI message.
 
@@ -190,7 +180,7 @@ void MidiOut::SendMIDIEvent(BYTE bStatus, BYTE bData1, BYTE bData2)
     if (mmr != MMSYSERR_NOERROR) {
         wchar_t err_text[MAXERRORLENGTH]{};
         static_cast<void>(midiOutGetErrorText(mmr, err_text, MAXERRORLENGTH));
-        wcerr << "Error: midiOutShortMsg returns \"" << err_text << "\" (" << mmr << ")" << "\n";
+        std::wcerr << "Error: midiOutShortMsg returns \"" << err_text << "\" (" << mmr << ")" << "\n";
     }
 }
 
@@ -198,11 +188,11 @@ void MidiOut::SendMIDIEvent(BYTE bStatus, BYTE bData1, BYTE bData2)
 unsigned char MidiOut::ClampChannel(int channel) const
 {
     if (channel < 1) {
-        wcerr << "Warning: invalid channel number " << channel << "\n";
+        std::wcerr << "Warning: invalid channel number " << channel << "\n";
         channel = 1;
     }
     if (channel > 16) {
-        wcerr << "Warning: invalid channel number " << channel << "\n";
+        std::wcerr << "Warning: invalid channel number " << channel << "\n";
         channel = 16;
     }
     return static_cast<unsigned char>(channel);

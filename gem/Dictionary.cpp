@@ -32,18 +32,15 @@
 #include "Dictionary.h"
 #include "generalmidi.h"
 
-using std::vector;
-using std::cerr;
-
 Dictionary build_dictionary()
 {
     Dictionary dict{};
 
-    dict["all-pitches"] = vector<Gesture>{ make_gesture(c4, e4, fs4),
+    dict["all-pitches"] = std::vector<Gesture>{ make_gesture(c4, e4, fs4),
                                            make_gesture(b4, g4, as4, d4),
                                            make_gesture(cs4, ds4, g4, ds4),
                                            make_gesture(a4, f4) };
-    dict["slow-drama"] = vector<Gesture>{ make_gesture(nW, -nQd, nQd, nH, -nH),
+    dict["slow-drama"] = std::vector<Gesture>{ make_gesture(nW, -nQd, nQd, nH, -nH),
                                            make_gesture(-nH, nW, -nQd, nQd, nH),
                                            make_gesture(nH, -nH, nW, -nQd, nQd) };
 
@@ -56,16 +53,16 @@ Gesture get_gesture(Dictionary const& dict, std::string const& key)
     // Pull out the gesture array that matches the key.
     auto it{ dict.find(key) };
     if (it == dict.end()) {
-        cerr << "Warning: no gesture array for key '" << key << "'" << "\n";
+        std::cerr << "Warning: no gesture array for key '" << key << "'" << "\n";
         // Such an empty gesture.
         return make_gesture();
     }
-    vector<Gesture> vect{ it->second };
+    std::vector<Gesture> vect{ it->second };
 
     // Return a random gesture from the gesture array.
     size_t top{ vect.size() };
     if (top == 0) {
-        cerr << "Warning: empty gesture array for key '" << key << "'" << "\n";
+        std::cerr << "Warning: empty gesture array for key '" << key << "'" << "\n";
         return make_gesture();
     } else {
         size_t idx{ rand() % top };

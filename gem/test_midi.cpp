@@ -38,16 +38,6 @@
 #include "generalmidi.h"
 #include "Test.h"
 
-using std::cout;
-using std::endl;
-using std::flush;
-using std::cin;
-using std::this_thread::sleep_for;
-using std::chrono::seconds;
-using std::chrono::milliseconds;
-using std::string;
-using std::vector;
-
 constexpr int kDefaultVelocity = 0x7f;
 
 void test_note_on_off()
@@ -64,7 +54,7 @@ void test_note_on_off()
     mout.NoteOn(channel, key, velocity);
 
     // Wait a bit
-    sleep_for(seconds(2));
+    std::this_thread::sleep_for(std::chrono::seconds(2));
 
     // Send note-off
     mout.NoteOff(channel, key);
@@ -85,19 +75,19 @@ void test_channels()
     // Channel 10 is percussion
 
     for (int i = 1; i < 17; i++) {
-        cout << "Channel = " << i << "\n";
+        std::cout << "Channel = " << i << "\n";
 
         // Send note-on
         mout.NoteOn(i, key, velocity);
 
         // Wait a bit
-        sleep_for(seconds(1));
+        std::this_thread::sleep_for(std::chrono::seconds(1));
 
         // Send note-off
         mout.NoteOff(i, key);
 
-        //cout << "Enter for next: " << flush;
-        //cin.get();
+        //std::cout << "Enter for next: " << std::flush;
+        //std::cin.get();
     }
 
     Test::Exit();
@@ -119,12 +109,12 @@ void test_program_change()
 
     int program{ 0 };
     while (true) {
-        cout << "Enter program 1 through 128, 0 to quit: ";
-        cin >> program;
+        std::cout << "Enter program 1 through 128, 0 to quit: ";
+        std::cin >> program;
         if (program < 1 || program > 128) {
             break;
         }
-        cout << " Program = " << program << "\n";
+        std::cout << " Program = " << program << "\n";
 
         // Send program-change
         mout.ProgramChange(channel, program);
@@ -133,7 +123,7 @@ void test_program_change()
         mout.NoteOn(channel, key, velocity);
 
         // Wait a bit
-        sleep_for(seconds(2));
+        std::this_thread::sleep_for(std::chrono::seconds(2));
 
         // Send note-off
         mout.NoteOff(channel, key);
@@ -169,21 +159,21 @@ void test_polyphony()
     mout.NoteOn(chan1, long_key, velocity);
 
     // Three short notes on chan2.
-    sleep_for(milliseconds(500));
+    std::this_thread::sleep_for(std::chrono::milliseconds(500));
     mout.NoteOn(chan2, short_key1, velocity);
-    sleep_for(milliseconds(200));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
     mout.NoteOff(chan2, short_key1);
     mout.NoteOn(chan2, short_key2, velocity);
-    sleep_for(milliseconds(200));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
     mout.NoteOff(chan2, short_key2);
     mout.NoteOn(chan2, short_key3, velocity);
-    sleep_for(milliseconds(200));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
     mout.NoteOff(chan2, short_key3);
 
     // Turn off long note
-    sleep_for(milliseconds(1000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     mout.NoteOff(chan1, long_key);
-    sleep_for(milliseconds(1000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(1000));
 
     //
     // Test polyphony on a single channel
@@ -195,21 +185,21 @@ void test_polyphony()
     mout.NoteOn(chan1, long_key, velocity);
 
     // Three short notes on chan1.
-    sleep_for(milliseconds(500));
+    std::this_thread::sleep_for(std::chrono::milliseconds(500));
     mout.NoteOn(chan1, short_key1, velocity);
-    sleep_for(milliseconds(200));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
     mout.NoteOff(chan1, short_key1);
     mout.NoteOn(chan1, short_key2, velocity);
-    sleep_for(milliseconds(200));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
     mout.NoteOff(chan1, short_key2);
     mout.NoteOn(chan1, short_key3, velocity);
-    sleep_for(milliseconds(200));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
     mout.NoteOff(chan1, short_key3);
 
     // Turn off long note
-    sleep_for(milliseconds(1000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     mout.NoteOff(chan1, long_key);
-    sleep_for(milliseconds(1000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(1000));
 
     Test::Exit();
 }
@@ -226,7 +216,7 @@ void test_parameters()
     const int prog = 0;
     mout.ProgramChange(chan, prog);
     mout.NoteOn(chan, key, velocity);
-    sleep_for(milliseconds(1000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     mout.NoteOff(chan, key);
 
     Test::Exit();
@@ -256,12 +246,12 @@ void test_durations()
 {
     Test::Enter(__func__, "Displays durations in milliseconds.");
 
-    cout << "W H Q 8th 16th 32nd\n";
-    cout << nW << " " << nH << " " << nQ << " " << n8 << " " << n16 << " " << n32 << "\n";
-    cout << "Dots\n";
-    cout << nWd << " " << nHd << " " << nQd << " " << n8d << " " << n16d << " " << n32d << "\n";
-    cout << "Triplets\n";
-    cout << nWt << " " << nHt << " " << nQt << " " << n8t << " " << n16t << " " << n32t << "\n";
+    std::cout << "W H Q 8th 16th 32nd\n";
+    std::cout << nW << " " << nH << " " << nQ << " " << n8 << " " << n16 << " " << n32 << "\n";
+    std::cout << "Dots\n";
+    std::cout << nWd << " " << nHd << " " << nQd << " " << n8d << " " << n16d << " " << n32d << "\n";
+    std::cout << "Triplets\n";
+    std::cout << nWt << " " << nHt << " " << nQt << " " << n8t << " " << n16t << " " << n32t << "\n";
 
     Test::Exit();
 }
@@ -281,13 +271,13 @@ void test_velocity()
 
     while (velocity < 127) {
         mout.NoteOn(chan, key, velocity);
-        cout << velocity << " ";
-        sleep_for(milliseconds(1000));
+        std::cout << velocity << " ";
+        std::this_thread::sleep_for(std::chrono::milliseconds(1000));
         mout.NoteOff(chan, key);
-        sleep_for(milliseconds(1000));
+        std::this_thread::sleep_for(std::chrono::milliseconds(1000));
         velocity += step;
     }
-    cout << endl;
+    std::cout << std::endl;
 
     Test::Exit();
 }
@@ -310,23 +300,23 @@ void test_pan()
     int pan{ 0 };    // full left
     mout.PanControlChange(chan, pan);
     mout.NoteOn(chan, key, velocity);
-    sleep_for(milliseconds(2000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(2000));
     mout.NoteOff(chan, key);
-    sleep_for(milliseconds(2000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(2000));
 
     pan = 127;  // full right
     mout.PanControlChange(chan, pan);
     mout.NoteOn(chan, key, velocity);
-    sleep_for(milliseconds(2000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(2000));
     mout.NoteOff(chan, key);
-    sleep_for(milliseconds(2000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(2000));
 
     pan = 64;   // middle
     mout.PanControlChange(chan, pan);
     mout.NoteOn(chan, key, velocity);
-    sleep_for(milliseconds(2000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(2000));
     mout.NoteOff(chan, key);
-    sleep_for(milliseconds(2000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(2000));
 
     // todo: Test pan change during note-on
 
@@ -351,25 +341,25 @@ void test_modwheel()
     // Apply controller change during note on.
 
     mout.NoteOn(chan, key, velocity);
-    sleep_for(milliseconds(4000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(4000));
 
     // Apply controller change
-    cout << "Mod Wheel " << mod << "\n";
+    std::cout << "Mod Wheel " << mod << "\n";
     mout.ModWheelControlChange(chan, mod);
-    sleep_for(milliseconds(4000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(4000));
 
     mout.NoteOff(chan, key);
 
-    sleep_for(milliseconds(1000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(1000));
 
     // Apply controller change before note on.
 
-    cout << "Mod Wheel " << mod << "\n";
+    std::cout << "Mod Wheel " << mod << "\n";
     mout.ModWheelControlChange(chan, mod);
 
     // Turn note on
     mout.NoteOn(chan, key, velocity);
-    sleep_for(milliseconds(4000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(4000));
     mout.NoteOff(chan, key);
 
     Test::Exit();
@@ -384,18 +374,18 @@ void test_percussion()
     const int chan = 10;
     const int velocity = 65;
 
-    cout << "keys";
+    std::cout << "keys";
 
     for (int key = acoustic_bass_drum; key <= open_triangle; key++) {
-        cout << " " << key;
+        std::cout << " " << key;
         mout.NoteOn(chan, key, velocity);
-        sleep_for(milliseconds(1000));
+        std::this_thread::sleep_for(std::chrono::milliseconds(1000));
         mout.NoteOff(chan, key);
-        sleep_for(milliseconds(500));
+        std::this_thread::sleep_for(std::chrono::milliseconds(500));
     }
 
-    cout << endl;
-    sleep_for(milliseconds(1000));
+    std::cout << std::endl;
+    std::this_thread::sleep_for(std::chrono::milliseconds(1000));
 
     Test::Exit();
 }
@@ -416,20 +406,20 @@ void test_sustain()
 
     // Enable sustain
     mout.SustainOnControlChange(chan);
-    cout << "Sustain On\n";
+    std::cout << "Sustain On\n";
 
     mout.NoteOn(chan, key, velocity);
 
-    sleep_for(milliseconds(1000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(1000));
 
     mout.NoteOff(chan, key);
-    cout << "Notes off, should be sustained\n";
+    std::cout << "Notes off, should be sustained\n";
 
-    sleep_for(milliseconds(4000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(4000));
 
     // Disable sustain
     mout.SustainOffControlChange(chan);
-    cout << "Sustain Off\n";
+    std::cout << "Sustain Off\n";
 
     Test::Exit();
 }
@@ -454,10 +444,10 @@ void test_articulation()
 
     // Play with normal articulation
     for (int i = 0; i < num_keys; i++) {
-        cout << "Note on: " << keys[i] << "\n";
+        std::cout << "Note on: " << keys[i] << "\n";
         mout.NoteOn(chan, keys[i], velocity);
-        sleep_for(milliseconds(duration));
-        cout << "Note off: " << keys[i] << "\n";
+        std::this_thread::sleep_for(std::chrono::milliseconds(duration));
+        std::cout << "Note off: " << keys[i] << "\n";
         mout.NoteOff(chan, keys[i]);
     }
 
@@ -470,29 +460,29 @@ void test_articulation()
     // Play with legato articulation.
     for (int i = 0; i < num_keys; i++) {
         // Start the current note.
-        cout << "Note on: " << keys[i] << "\n";
+        std::cout << "Note on: " << keys[i] << "\n";
         mout.NoteOn(chan, keys[i], velocity);
 
         // Sleep until the previous note should end
         // (this is the overlap), unless this is the first note.
         if (i > 0) {
-            sleep_for(milliseconds(delay));
+            std::this_thread::sleep_for(std::chrono::milliseconds(delay));
 
             // End the previous note.
-            cout << "Note off: " << keys[i - 1] << "\n";
+            std::cout << "Note off: " << keys[i - 1] << "\n";
             mout.NoteOff(chan, keys[i - 1]);
 
             // Sleep for the rest of the current note's duration.
-            sleep_for(milliseconds(duration - delay));
+            std::this_thread::sleep_for(std::chrono::milliseconds(duration - delay));
         } else {
             // This is the first note, so sleep for the entire duration.
-            sleep_for(milliseconds(duration));
+            std::this_thread::sleep_for(std::chrono::milliseconds(duration));
         }
     }
 
     // End the last note.
     if constexpr (num_keys > 0) {
-        cout << "Note off: " << keys[num_keys - 1] << "\n";
+        std::cout << "Note off: " << keys[num_keys - 1] << "\n";
         mout.NoteOff(chan, keys[num_keys - 1]);
     }
 

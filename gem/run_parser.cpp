@@ -75,6 +75,21 @@ static Voice makeDefaultVoice()
     return v;
 }
 
+static Voice makeAuditionVoice(int instr, int key)
+{
+    Gesture rhythm = make_gesture(1000, -1000, 1000, -1000);
+    Gesture pitch = make_gesture(key, key + 9);
+    Gesture velocity = make_gesture(120);
+    Gesture instrument = make_gesture(instr);
+    Gesture chord = make_gesture(1);
+    // Played during the audition command, so cannot loop.
+    const int pb_total_time = rhythm.AbsSum();
+    ParamBlock pb = make_param_block(pb_total_time, rhythm, pitch, velocity, instrument, chord);
+    Voice v;
+    v.AddParamBlock(pb);
+    return v;
+}
+
 static bool checkParams(int voice, int block = -1)
 {
     if (voice >= g_piece.size()) {
@@ -396,17 +411,21 @@ static CommandParser::Result cmdAdd(const std::vector<std::string>& args)
     return CommandParser::Result::MaybeStart;
 }
 
-static CommandParser::Result cmdAudition(const std::vector < std::string>& args)
+static CommandParser::Result cmdAudition(const std::vector <std::string>& args)
 {
     int instrument;
     int key;
 
     size_t argc = args.size();
-    if (!ParseAudition(argc, args, instrument, key)) {
+    if (!ParseAudition(static_cast<int>(argc), args, instrument, key)) {
         return CommandParser::Result::Continue;
     }
-    // TODO - plays and stops temp piece
     std::cout << "Instrument=" << instrument << " key=" << key << "\n";
+    Voice v = makeAuditionVoice(instrument, key);
+    Piece p = make_piece(v);
+    Scheduler s{};
+    s.Play(p);
+
     return CommandParser::Result::Continue;
 }
 

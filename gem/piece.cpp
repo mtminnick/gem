@@ -36,9 +36,6 @@
 #include "Dictionary.h"
 #include "run_parser.h"
 
-using std::cout;
-using std::thread;
-
 void piece1()
 {
     Gesture rhythm = make_gesture(1000, -500, 500);
@@ -48,7 +45,7 @@ void piece1()
     Voice v = make_voice(pb);
     Piece p = make_piece(v);
 
-    cout << "** Piece 1 **\n";
+    std::cout << "** Piece 1 **\n";
 
     Scheduler s{};
     s.Play(p);
@@ -70,7 +67,7 @@ void piece2()
 
     Piece p = make_piece(v1, v2);
 
-    cout << "** Piece 2 **\n";
+    std::cout << "** Piece 2 **\n";
 
     Scheduler s{};
     s.Play(p);
@@ -97,7 +94,7 @@ void piece3()
 
     Piece p = make_piece(v1, v2);
 
-    cout << "** Piece 3 **\n";
+    std::cout << "** Piece 3 **\n";
 
     Scheduler s{};
     s.Play(p);
@@ -128,7 +125,7 @@ void piece4()
 
     Piece p = make_piece(v1, v2);
 
-    cout << "** Piece 4 **\n";
+    std::cout << "** Piece 4 **\n";
 
     Scheduler s{};
     s.Play(p);
@@ -166,7 +163,7 @@ void piece5()
     //Piece p = make_piece(v1, v2, v3, v4);
     Piece p = make_piece(v1, v2, v3);
 
-    cout << "** Piece 5 **\n";
+    std::cout << "** Piece 5 **\n";
 
     Scheduler s{};
     s.Play(p);
@@ -184,7 +181,7 @@ void piece6()
     Voice v = make_voice(pb);
     Piece p = make_piece(v);
 
-    cout << "** Piece 6 **\n";
+    std::cout << "** Piece 6 **\n";
 
     Scheduler s{};
     s.Play(p);
@@ -192,7 +189,7 @@ void piece6()
 
 void interactive_piece()
 {
-    cout << "\n** Interactive Piece **\n";
+    std::cout << "\n** Interactive Piece **\n";
 
     run_parser();
 }

@@ -34,11 +34,6 @@
 #include "Gesture.h"
 #include "generalmidi.h"
 
-using std::cout;
-using std::endl;
-using std::cerr;
-using std::abs;
-
 //
 // Gesture implementation.
 //
@@ -47,7 +42,7 @@ int Gesture::AbsSum() const
 {
     int total{ 0 };
     for (auto val : m_values) {
-        total += abs(val);
+        total += std::abs(val);
     }
     return total;
 }
@@ -104,7 +99,7 @@ Gesture ParamBlock::GetRhythmGesture() const
     if (m_gestures.size() > kRhythmIndex) {
         return m_gestures[kRhythmIndex];
     } else {
-        cerr << "Error: missing rhythm gesture\n";
+        std::cerr << "Error: missing rhythm gesture\n";
         throw std::runtime_error("");
     }
 }
@@ -114,7 +109,7 @@ Gesture ParamBlock::GetPitchGesture() const
     if (m_gestures.size() > kPitchIndex) {
         return m_gestures[kPitchIndex];
     } else {
-        cerr << "Error: missing pitch gesture\n";
+        std::cerr << "Error: missing pitch gesture\n";
         throw std::runtime_error("");
     }
 }
@@ -124,7 +119,7 @@ Gesture ParamBlock::GetVelocityGesture() const
     if (m_gestures.size() > kVelocityIndex) {
         return m_gestures[kVelocityIndex];
     } else {
-        cerr << "Warning: missing velocity gesture\n";
+        std::cerr << "Warning: missing velocity gesture\n";
         return make_gesture(120);
     }
 }
@@ -134,7 +129,7 @@ Gesture ParamBlock::GetInstrumentGesture() const
     if (m_gestures.size() > kInstrumentIndex) {
         return m_gestures[kInstrumentIndex];
     } else {
-        cerr << "Warning: missing instrument gesture\n";
+        std::cerr << "Warning: missing instrument gesture\n";
         return make_gesture(1);
     }
 }
@@ -144,7 +139,7 @@ Gesture ParamBlock::GetChordGesture() const
     if (m_gestures.size() > kChordIndex) {
         return m_gestures[kChordIndex];
     } else {
-        cerr << "Warning: missing chord gesture\n";
+        std::cerr << "Warning: missing chord gesture\n";
         return make_gesture(1);
     }
 }

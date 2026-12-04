@@ -34,9 +34,6 @@
 #include "test_gesture.h"
 #include "piece.h"
 
-using std::cout;
-using std::cerr;
-
 void tests(MidiOut&)
 {
     // Note: tests are interactive on the command line.
@@ -89,7 +86,7 @@ int main()
         MidiOut::Destroy();
     }
     catch (const std::exception&) {
-        cerr << "Caught exception!\n";
+        std::cerr << "Caught exception!\n";
         ret = 1;
     }
 

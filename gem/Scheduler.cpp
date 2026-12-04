@@ -38,17 +38,9 @@
 #include "Scheduler.h"
 #include "generalmidi.h"
 
-using std::this_thread::sleep_for;
-using std::chrono::milliseconds;
-using std::abs;
-using std::cout;
-using std::cerr;
-using std::thread;
-using std::vector;
-
-static vector<int> MakeChord(int root, int cardinality)
+static std::vector<int> MakeChord(int root, int cardinality)
 {
-    vector<int> pitches;
+    std::vector<int> pitches;
     const int interval = 2; // todo: get this from a table
     for (int i = 0; i < cardinality; i++) {
         pitches.push_back(root + i * interval);
@@ -92,7 +84,7 @@ void Scheduler::Play(int channel_num, ParamBlock param_block) const
         int remaining = duration;
         while (remaining > 0) {
             int sleep_time = std::min(remaining, 500);
-            sleep_for(milliseconds(sleep_time));
+            std::this_thread::sleep_for(std::chrono::milliseconds(sleep_time));
             remaining -= sleep_time;
             if (GetStop()) {
                 return true;
@@ -163,7 +155,7 @@ void Scheduler::Play(Piece piece) const
 
     AllocateVoices(piece);
 
-    vector<thread> voice_threads{};
+    std::vector<std::thread> voice_threads{};
 
     // Start a thread for each voice.
     [[maybe_unused]] int i{ 0 };
@@ -179,14 +171,14 @@ void Scheduler::Play(Piece piece) const
 
         // First arg to thread constructor is pointer to member function, second arg is ref to valid object
         // with this function, rest are args to the function.
-        voice_threads.push_back(thread(fpv, std::ref(*this), v));
+        voice_threads.push_back(std::thread(fpv, std::ref(*this), v));
     }
 
     for (auto& t : voice_threads) {
         t.join();
     }
 
-    cout << "Scheduler: done\n";
+    std::cout << "Scheduler: done\n";
 }
 
 void Scheduler::AllocateVoices(std::vector<Voice>& voices) const
@@ -201,7 +193,7 @@ void Scheduler::AllocateVoices(std::vector<Voice>& voices) const
     for (Voice& v : voices) {
         // Don't set chanel if already set.
         if (v.GetChannelNumber() != Voice::kUnallocated) {
-            cout << "Voice " << i << " is pre-assigned to channel " << v.GetChannelNumber() << "\n";
+            std::cout << "Voice " << i << " is pre-assigned to channel " << v.GetChannelNumber() << "\n";
             ++i;
             continue;
         }
@@ -210,10 +202,10 @@ void Scheduler::AllocateVoices(std::vector<Voice>& voices) const
             ++chan;
         }
         if (chan > kMaxChannelNumber) {
-            cerr << "Warning: out of channels for voice " << i << ", assigning to channel " << kMaxChannelNumber << "\n";
+            std::cerr << "Warning: out of channels for voice " << i << ", assigning to channel " << kMaxChannelNumber << "\n";
             v.SetChannelNumber(kMaxChannelNumber);
         } else {
-            cout << "Assigning voice " << i << " to chan " << chan << "\n";
+            std::cout << "Assigning voice " << i << " to chan " << chan << "\n";
             v.SetChannelNumber(chan++);
         }
         ++i;

@@ -34,10 +34,6 @@
 #include "test_gesture.h"
 #include "Test.h"
 
-using std::cout;
-using std::endl;
-using std::cin;
-
 void test_gesture_wrap()
 {
     Test::Enter(__func__, "wrapping gesture (100, 200, 300).");
@@ -46,9 +42,9 @@ void test_gesture_wrap()
 
     int j{ 0 };
     for (int i = 0; i < 10; i++) {
-        cout << g.Next(j) << " ";
+        std::cout << g.Next(j) << " ";
     }
-    cout << endl;
+    std::cout << std::endl;
 
     Test::Exit();
 }
